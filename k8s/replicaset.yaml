@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+    name: java-server-replicaset
+    labels:
+        app: java-server
+spec:
+  selector:
+    matchLabels:
+      app: java-server
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: "java-server"
+    spec:
+      containers:
+        - name: "java-server"
+          image: "jonhvtrdev/hello-java:latest"
