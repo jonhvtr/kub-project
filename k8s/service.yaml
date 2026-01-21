@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: java-server-service
+spec:
+  selector:
+    app: java-server
+  type: ClusterIP
+  ports:
+    - name: java-server-service
+      port: 8080
+      protocol: TCP
