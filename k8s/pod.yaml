@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "java-server"
+  labels:
+    app: "java-server"
+spec:
+  containers:
+    - name: "java-server"
+      image: "jonhvtrdev/hello-java:latest"
