@@ -1,5 +1,6 @@
 package com.jonhvtr.kub;
 
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
@@ -17,13 +18,13 @@ public class Main {
     }
 
     static void main() throws IOException {
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(8000), 0);
 
         server.createContext("/", new HelloHandler());
         server.setExecutor(null);
         server.start();
 
-        LOGGER.info("Servidor rodando em localhost:8080");
+        LOGGER.info("Server is running in localhost:" + server.getAddress().getPort());
     }
 
     static class HelloHandler implements HttpHandler {
@@ -37,8 +38,8 @@ public class Main {
 
             try (OutputStream os = exchange.getResponseBody()) {
                 os.write(response.getBytes());
-            } catch (Exception e) {
-                e.getMessage();
+            } catch (FileNotFoundException e) {
+                throw new FileNotFoundException(e.getMessage());
             }
 
         }
