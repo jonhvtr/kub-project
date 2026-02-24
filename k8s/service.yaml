@@ -5,9 +5,10 @@ metadata:
 spec:
   selector:
     app: java-server
-  type: ClusterIP
+  type: NodePort
   ports:
     - name: java-server-service
       port: 80
       targetPort: 8000
       protocol: TCP
+      nodePort: 30001 #30.000 - 32.767
