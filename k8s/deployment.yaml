@@ -1,14 +1,14 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-    name: java-server-deployment
-    labels:
-        app: java-server
+  name: java-server-deployment
+  labels:
+    app: java-server
 spec:
   selector:
     matchLabels:
       app: java-server
-  replicas: 2
+  replicas: 1
   template:
     metadata:
       labels:
@@ -16,4 +16,18 @@ spec:
     spec:
       containers:
         - name: "java-server"
-          image: "jonhvtrdev/hello-java:v4"
+          image: "jonhvtrdev/hello-java:v7"
+          envFrom:
+            - configMapRef:
+                name: java-server-env
+#          env:
+#            - name: NAME
+#              valueFrom:
+#                configMapKeyRef:
+#                  name: java-server-env
+#                  key: NAME
+#            - name: AGE
+#              valueFrom:
+#                configMapKeyRef:
+#                  name: java-server-env
+#                  key: AGE

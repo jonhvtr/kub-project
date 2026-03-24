@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: java-server-env
+data:
+  NAME: "John"
+  AGE: "20"
