@@ -16,4 +16,4 @@ spec:
     spec:
       containers:
         - name: "java-server"
-          image: "jonhvtrdev/hello-java:latest"
+          image: "jonhvtrdev/hello-java:v7"
