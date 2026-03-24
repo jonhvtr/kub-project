@@ -31,7 +31,9 @@ public class Main {
 
         @Override
         public void handle(HttpExchange exchange) throws IOException {
-            String response = "<h1>Hello World!</h1>";
+            String name = System.getenv("NAME");
+            String age = System.getenv("AGE");
+            String response = String.format("<h1>Hello, I'm %s. I'm %s.</h1>", name, age);
 
             exchange.getResponseHeaders().add("Content-Type", "text/html; charset=UTF-8");
             exchange.sendResponseHeaders(200, response.length());
@@ -41,7 +43,6 @@ public class Main {
             } catch (FileNotFoundException e) {
                 throw new FileNotFoundException(e.getMessage());
             }
-
         }
     }
 
